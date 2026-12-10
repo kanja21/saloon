@@ -27,8 +27,8 @@ export const CURRENCY_PRESETS = [
 ];
 
 export const DEFAULT_ADMIN_CREDENTIALS = {
-  username: 'chama',
-  password: 'chama2026',
+  username: 'tulumbe',
+  password: 'Qwerty12',
 };
 
 const DEFAULT_CLIENTS = [

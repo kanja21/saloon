@@ -137,7 +137,7 @@ export default function AdminModal({ onClose }) {
   });
 
   // Login state (username-based)
-  const [loginUsername, setLoginUsername] = useState(config.adminAccount.username || 'chama');
+  const [loginUsername, setLoginUsername] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState('');
@@ -203,7 +203,7 @@ export default function AdminModal({ onClose }) {
   const [newPolicyAnswer, setNewPolicyAnswer] = useState('');
 
   // Account security form
-  const [newAdminUsername, setNewAdminUsername] = useState(config.adminAccount.username || 'chama');
+  const [newAdminUsername, setNewAdminUsername] = useState(config.adminAccount.username || 'tulumbe');
   const [currentPwd, setCurrentPwd] = useState('');
   const [newPwd, setNewPwd] = useState('');
   const [confirmPwd, setConfirmPwd] = useState('');
@@ -377,7 +377,7 @@ export default function AdminModal({ onClose }) {
 
   const handleLogin = (e) => {
     e.preventDefault();
-    const expectedUsername = (config.adminAccount.username || 'chama').trim().toLowerCase();
+    const expectedUsername = (config.adminAccount.username || 'tulumbe').trim().toLowerCase();
     const okUser = loginUsername.trim().toLowerCase() === expectedUsername;
     const okPass = loginPassword === config.adminAccount.password;
     if (!okUser || !okPass) {
@@ -754,7 +754,7 @@ export default function AdminModal({ onClose }) {
       setSecurityMsg({ type: 'error', text: 'New passwords do not match.' });
       return;
     }
-    const cleanUsername = newAdminUsername.trim() || config.adminAccount.username || 'chama';
+    const cleanUsername = newAdminUsername.trim() || config.adminAccount.username || 'tulumbe';
     updateAdminAccount({
       username: cleanUsername,
       password: newPwd || config.adminAccount.password,
@@ -1075,13 +1075,6 @@ export default function AdminModal({ onClose }) {
                 {loginError}
               </p>
             )}
-
-            <div className="admin-hint-box">
-              <strong>Default owner login:</strong> Username: <code>chama</code> · Password:{' '}
-              <code>chama2026</code>
-              <br />
-              <span>You can change your username and password anytime inside the Account tab.</span>
-            </div>
 
             <button
               type="submit"
