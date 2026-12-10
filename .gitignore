@@ -1,0 +1,21 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Environment variables
+.env
+.env.*
+
+# Runtime storage (SQLite DB, local config, uploaded images)
+storage/salon.db
+storage/salon.db-shm
+storage/salon.db-wal
+storage/studio-config.json
+storage/images/*
+!storage/images/.gitkeep
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
