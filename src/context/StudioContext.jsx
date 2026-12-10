@@ -14,6 +14,7 @@ import {
   loadStudioConfig,
   saveStudioConfigToDb,
 } from '../utils/studioDb';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 export const CURRENCY_PRESETS = [
   { code: 'ZMW', label: 'Zambian Kwacha (ZMW)', symbol: 'ZMW', position: 'prefix_space' },
@@ -60,7 +61,7 @@ const DEFAULT_CONFIG = {
     subLabel: 'Beauty Salon',
     tagline: STUDIO_INFO.tagline,
     logoUrl: '/images/chamas-emblem.png',
-    studioImage: '/images/salon-interior.jpg',
+    studioImage: '/images/uploads/studio-image_6d49f555-1796853296488-495020.webp',
     address: STUDIO_INFO.address,
     phone: STUDIO_INFO.phone,
     whatsappDisplay: STUDIO_INFO.whatsappDisplay,
@@ -105,17 +106,43 @@ const DEFAULT_CONFIG = {
 
 const StudioContext = createContext(null);
 
+function normalizeConfigAssets(cfg) {
+  if (!cfg) return cfg;
+  return {
+    ...cfg,
+    brand: cfg.brand
+      ? {
+          ...cfg.brand,
+          logoUrl: resolveAssetUrl(cfg.brand.logoUrl),
+          studioImage: resolveAssetUrl(cfg.brand.studioImage),
+        }
+      : cfg.brand,
+    services: Array.isArray(cfg.services)
+      ? cfg.services.map((s) => ({ ...s, image: resolveAssetUrl(s.image) }))
+      : cfg.services,
+    carouselSlides: Array.isArray(cfg.carouselSlides)
+      ? cfg.carouselSlides.map((s) => ({ ...s, image: resolveAssetUrl(s.image) }))
+      : cfg.carouselSlides,
+    lookbookItems: Array.isArray(cfg.lookbookItems)
+      ? cfg.lookbookItems.map((item) => ({ ...item, image: resolveAssetUrl(item.image) }))
+      : cfg.lookbookItems,
+  };
+}
+
+const INITIAL_CONFIG = normalizeConfigAssets(DEFAULT_CONFIG);
+
 export function StudioProvider({ children }) {
-  const [config, setConfig] = useState(DEFAULT_CONFIG);
+  const [config, setConfig] = useState(INITIAL_CONFIG);
   const [hydrated, setHydrated] = useState(false);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [lastSavedAt, setLastSavedAt] = useState(null);
   const [saveError, setSaveError] = useState('');
-  const latestConfigRef = useRef(DEFAULT_CONFIG);
+  const latestConfigRef = useRef(INITIAL_CONFIG);
 
   const commitConfig = useCallback((updater, { autoPersist = false } = {}) => {
-    const next = typeof updater === 'function' ? updater(latestConfigRef.current) : updater;
+    const rawNext = typeof updater === 'function' ? updater(latestConfigRef.current) : updater;
+    const next = normalizeConfigAssets(rawNext);
     latestConfigRef.current = next;
     setConfig(next);
     setSaveError('');
@@ -137,8 +164,9 @@ export function StudioProvider({ children }) {
     setIsSaving(false);
     if (result.ok) {
       if (result.config) {
-        latestConfigRef.current = result.config;
-        setConfig((prev) => ({ ...prev, ...result.config }));
+        const normalized = normalizeConfigAssets(result.config);
+        latestConfigRef.current = normalized;
+        setConfig((prev) => normalizeConfigAssets({ ...prev, ...normalized }));
       }
       setHasUnsavedChanges(false);
       setLastSavedAt(new Date().toISOString());
@@ -176,8 +204,9 @@ export function StudioProvider({ children }) {
               username: saved.adminAccount?.username || prev.adminAccount.username,
             },
           };
-          latestConfigRef.current = merged;
-          return merged;
+          const normalized = normalizeConfigAssets(merged);
+          latestConfigRef.current = normalized;
+          return normalized;
         });
       }
       if (mounted) setHydrated(true);
@@ -209,7 +238,7 @@ export function StudioProvider({ children }) {
 
   const buildWhatsAppOrderUrl = useCallback(
     (record) => {
-      const cleanNumber = (config.brand.whatsappNumber || '260977962687').replace(/[^\d]/g, '');
+      const cleanNumber = (config.brand.whatsappNumber || '260972718659').replace(/[^\d]/g, '');
       const lines = [
         `Hello ${config.brand.name}! I would like to confirm my salon booking:`,
         ``,
@@ -413,8 +442,8 @@ export function StudioProvider({ children }) {
     setHasUnsavedChanges(false);
     setSaveError('');
     await clearStudioConfig();
-    latestConfigRef.current = DEFAULT_CONFIG;
-    setConfig(DEFAULT_CONFIG);
+    latestConfigRef.current = INITIAL_CONFIG;
+    setConfig(INITIAL_CONFIG);
   }, []);
 
   const value = useMemo(

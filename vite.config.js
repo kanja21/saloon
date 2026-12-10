@@ -19,6 +19,7 @@ function salonStoragePlugin() {
 }
 
 export default defineConfig({
+  base: process.env.VITE_BASE_PATH || '/',
   plugins: [react(), salonStoragePlugin()],
   server: {
     watch: {

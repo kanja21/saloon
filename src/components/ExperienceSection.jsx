@@ -1,6 +1,7 @@
 import React from 'react';
 import { PILLARS } from '../data/salonData';
 import { useStudio } from '../context/StudioContext';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 export default function ExperienceSection({ onOpenBooking }) {
   const { config } = useStudio();
@@ -23,7 +24,7 @@ export default function ExperienceSection({ onOpenBooking }) {
 
             <div className="experience-image-wrap" data-reveal="zoom" data-reveal-delay="100">
               <img
-                src={config.brand.studioImage || '/images/salon-interior.jpg'}
+                src={resolveAssetUrl(config.brand.studioImage || '/images/salon-interior.jpg')}
                 alt={`Inside ${config.brand.name} studio`}
                 loading="lazy"
                 decoding="async"

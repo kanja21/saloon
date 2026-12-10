@@ -108,7 +108,8 @@ export function loadStudioConfig() {
   inFlightLoadPromise = (async () => {
     try {
       const res = await fetch('/api/studio-config', { cache: 'no-store' });
-      if (res.ok) {
+      const contentType = res.headers.get('content-type') || '';
+      if (res.ok && contentType.includes('application/json')) {
         diskApiAvailable = true;
         const data = await res.json();
         if (data.exists && data.config) {
@@ -156,6 +157,15 @@ export async function saveStudioConfigToDb(config, { keepalive = false } = {}) {
         persistedToDb: true,
         config: (data && data.config) || config,
         dbPath: data?.dbPath || '',
+      };
+    }
+    if (res.status === 404 || res.status === 405) {
+      diskApiAvailable = false;
+      await saveLocalStudioConfig(config);
+      return {
+        ok: true,
+        persistedToDb: false,
+        config,
       };
     }
     let errorMsg = `Database save failed (${res.status})`;

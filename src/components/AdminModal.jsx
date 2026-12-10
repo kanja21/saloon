@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { resolveAssetUrl } from '../utils/assetUrl';
 import {
   ArrowDown,
   ArrowUp,
@@ -600,7 +601,7 @@ export default function AdminModal({ onClose }) {
       supportsLength: isNail ? false : newSvcSupportsLength,
       image:
         newSvcImage ||
-        (isNail ? '/images/style-nails.jpg' : '/images/client-knotless-long.jpg'),
+        resolveAssetUrl(isNail ? '/images/style-nails.jpg' : '/images/client-knotless-long.jpg'),
     };
     updateServices([created, ...config.services]);
     setNewSvcName('');
@@ -1222,7 +1223,7 @@ export default function AdminModal({ onClose }) {
                           type="button"
                           className="btn btn-outline btn-sm"
                           onClick={() => {
-                            updateBrand({ logoUrl: '/images/chamas-emblem.png' });
+                            updateBrand({ logoUrl: resolveAssetUrl('/images/chamas-emblem.png') });
                             showToast('Restored Chama’s default logo.');
                           }}
                         >
@@ -2389,7 +2390,7 @@ export default function AdminModal({ onClose }) {
                     <h4 className="admin-card__title">Studio Sanctuary Photo (Our Craft)</h4>
                     <div className="admin-studio-photo-row">
                       <img
-                        src={config.brand.studioImage || '/images/salon-interior.jpg'}
+                        src={resolveAssetUrl(config.brand.studioImage || '/images/salon-interior.jpg')}
                         alt="Studio Sanctuary preview"
                         className="admin-studio-photo-preview"
                       />
