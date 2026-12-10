@@ -967,7 +967,7 @@ export default function AdminModal({ onClose }) {
       >
         <div className="modal-header">
           <div>
-            <span className="eyebrow" style={{ marginBottom: 4 }}>
+            <span className="eyebrow eyebrow--no-dash" style={{ marginBottom: 4 }}>
               Owner Studio Portal
             </span>
             <h3>{isAuthed ? 'Admin Dashboard' : 'Admin Sign In'}</h3>

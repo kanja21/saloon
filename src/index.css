@@ -112,6 +112,10 @@ a {
   color: var(--accent-gold);
 }
 
+.eyebrow--no-dash::before {
+  display: none;
+}
+
 .display-title {
   font-family: var(--font-serif);
   font-weight: 400;
