@@ -218,7 +218,7 @@ export function StudioProvider({ children }) {
 
   // Keep browser tab title & favicon synced with uploaded logo and brand name
   useEffect(() => {
-    document.title = `${config.brand.name} — ${config.brand.subLabel}`;
+    document.title = `${config.brand.name} Saloon`;
     const link = document.querySelector("link[rel='icon']");
     if (link && config.brand.logoUrl) {
       link.href = config.brand.logoUrl;
